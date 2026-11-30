@@ -2,7 +2,6 @@
 # M3A
 # TSUDS
 from modelo import Eventos
-from Vista import VistaEventos, VistaCompacta
 
 
 class ControladorEventos:
@@ -38,6 +37,72 @@ class ControladorEventos:
             except ValueError as e:
                 self.vista.error(e)
 
+    # ---------- pedir datos hasta que sean válidos ----------
+    def pedir_nombre(self):
+        while True:
+            try:
+                nombre = self.vista.pedir_texto("Nombre: ")
+                self.modelo.validar_nombre(nombre)
+                return nombre
+            except ValueError as e:
+                self.vista.error(e)
+
+    def pedir_precio(self):
+        while True:
+            try:
+                precio = self.vista.pedir_decimal("Precio: ")
+                self.modelo.validar_precio(precio)
+                return precio
+            except ValueError as e:
+                self.vista.error(e)
+
+    def pedir_aforo(self):
+        while True:
+            try:
+                aforo = self.vista.pedir_entero("Aforo: ")
+                self.modelo.validar_aforo(aforo)
+                return aforo
+            except ValueError as e:
+                self.vista.error(e)
+
+    def pedir_codigo(self):
+        # devuelve el código válido, o 0 si el usuario cancela
+        while True:
+            try:
+                codigo = self.vista.pedir_entero(
+                    "Código del evento (0 para cancelar): "
+                )
+                if codigo == 0:
+                    return 0
+                self.modelo.buscar_por_codigo(codigo)
+                return codigo
+            except ValueError as e:
+                self.vista.error(e)
+
+    def pedir_cantidad(self, codigo):
+        while True:
+            try:
+                cantidad = self.vista.pedir_entero("Cantidad: ")
+                self.modelo.validar_cantidad(codigo, cantidad)
+                return cantidad
+            except ValueError as e:
+                self.vista.error(e)
+
+    def pedir_numero_inscripcion(self):
+        # devuelve el número válido, o 0 si el usuario cancela
+        while True:
+            try:
+                numero = self.vista.pedir_entero(
+                    "N.º de inscripción (0 para cancelar): "
+                )
+                if numero == 0:
+                    return 0
+                self.modelo.buscar_inscripcion(numero)
+                return numero
+            except ValueError as e:
+                self.vista.error(e)
+
+    # ---------- opciones del menú ----------
     def filas(self, eventos):
         resultado = []
         for e in eventos:
@@ -45,9 +110,9 @@ class ControladorEventos:
         return resultado
 
     def registrar(self):
-        nombre = self.vista.pedir_texto("Nombre: ")
-        precio = self.vista.pedir_decimal("Precio: ")
-        aforo = self.vista.pedir_entero("Aforo: ")
+        nombre = self.pedir_nombre()
+        precio = self.pedir_precio()
+        aforo = self.pedir_aforo()
         codigo = self.modelo.registrar(nombre, precio, aforo)
         self.vista.mensajes(f"Evento registrado con código {codigo}.")
 
@@ -55,8 +120,11 @@ class ControladorEventos:
         self.vista.mostrar_eventos(self.filas(self.modelo.eventos))
 
     def inscribir(self):
-        codigo = self.vista.pedir_entero("Código del evento: ")
-        cantidad = self.vista.pedir_entero("Cantidad: ")
+        codigo = self.pedir_codigo()
+        if codigo == 0:
+            self.vista.mensajes("Inscripción cancelada.")
+            return
+        cantidad = self.pedir_cantidad(codigo)
         est = self.vista.pedir_si_o_no("¿Es estudiante TEC?")
         numero, total, libres = self.modelo.inscribir(codigo, cantidad, est)
         self.vista.mensajes(
@@ -73,13 +141,12 @@ class ControladorEventos:
             self.vista.mensajes("No se encontraron eventos.")
 
     def anular(self):
-        numero = self.vista.pedir_entero("N.º de inscripción: ")
+        numero = self.pedir_numero_inscripcion()
+        if numero == 0:
+            self.vista.mensajes("Anulación cancelada.")
+            return
         i = self.modelo.anular(numero)
         self.vista.mensajes(
             f"Inscripción anulada. Vuelven {i.cantidad} cupos "
             f"al código {i.codigo_evento}."
         )
-
-
-if __name__ == "__main__":
-    ControladorEventos(VistaEventos()).ejecutar()

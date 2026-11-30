@@ -44,15 +44,31 @@ class Eventos:
         self.inscripciones = []
         self.cargar()
 
-    def registrar(self, nombre, precio, aforo):
+    def validar_nombre(self, nombre):
         if nombre == "":
             raise ValueError("El nombre es obligatorio.")
         if "," in nombre:
             raise ValueError("El nombre no puede tener comas.")
+
+    def validar_precio(self, precio):
         if precio <= 0:
             raise ValueError("El precio debe ser mayor que 0.")
+
+    def validar_aforo(self, aforo):
         if aforo <= 0:
             raise ValueError("El aforo debe ser mayor que 0.")
+
+    def validar_cantidad(self, codigo, cantidad):
+        if cantidad <= 0:
+            raise ValueError("La cantidad debe ser mayor que 0.")
+        libres = self.cupos_libres(codigo)
+        if cantidad > libres:
+            raise ValueError(f"Solo hay {libres} cupos.")
+
+    def registrar(self, nombre, precio, aforo):
+        self.validar_nombre(nombre)
+        self.validar_precio(precio)
+        self.validar_aforo(aforo)
         codigo = len(self.eventos) + 1
         self.eventos.append(Evento(codigo, nombre, precio, aforo))
         return codigo
@@ -80,11 +96,7 @@ class Eventos:
 
     def inscribir(self, codigo, cantidad, es_estudiante):
         evento = self.buscar_por_codigo(codigo)
-        if cantidad <= 0:
-            raise ValueError("La cantidad debe ser mayor que 0.")
-        libres = self.cupos_libres(codigo)
-        if cantidad > libres:
-            raise ValueError(f"Solo hay {libres} cupos.")
+        self.validar_cantidad(codigo, cantidad)
         total = evento.precio * cantidad
         if es_estudiante:
             total = total * 0.5
@@ -94,6 +106,12 @@ class Eventos:
             Inscripcion(numero, codigo, cantidad, es_estudiante, total, fecha, "activa")
         )
         return numero, total, self.cupos_libres(codigo)
+
+    def buscar_inscripcion(self, numero):
+        for i in self.inscripciones:
+            if i.numero == numero:
+                return i
+        raise ValueError("No existe esa inscripción.")
 
     def anular(self, numero):
         for i in self.inscripciones:
