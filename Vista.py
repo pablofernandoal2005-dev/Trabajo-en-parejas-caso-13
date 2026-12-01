@@ -74,9 +74,9 @@ class VistaCompacta(VistaEventos):
         print()
         for e, libres in filas:
             if libres > 0:
-                marca = "🟢"
+                marca = "Aprovado"
             else:
-                marca = "🔴"
+                marca = "Rechazado"
             print(marca, e.codigo, e.nombre, f"(libres: {libres})")
 
     def mostrar_inscripciones(self, inscripciones):
