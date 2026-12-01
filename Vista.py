@@ -34,7 +34,6 @@ class VistaEventos:
         return input(mensaje + " (s/n): ").strip().lower() in ("s", "si", "sí")
 
     def mostrar_eventos(self, filas):
-        # filas: lista de (evento, cupos libres)
         print("\nCód | Nombre | Precio | Aforo | Libres")
         for e, libres in filas:
             print(f"{e.codigo} | {e.nombre} | ${e.precio:.2f} | {e.aforo} | {libres}")
@@ -70,7 +69,6 @@ class VistaEventos:
         print("Error:", texto)
 
 
-# Reto Parte 5: hereda todo de VistaEventos y solo cambia 2 métodos
 class VistaCompacta(VistaEventos):
     def mostrar_eventos(self, filas):
         print()
