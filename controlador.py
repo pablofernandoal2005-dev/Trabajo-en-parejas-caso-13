@@ -37,7 +37,6 @@ class ControladorEventos:
             except ValueError as e:
                 self.vista.error(e)
 
-    # ---------- pedir datos hasta que sean válidos ----------
     def pedir_nombre(self):
         while True:
             try:
@@ -66,7 +65,7 @@ class ControladorEventos:
                 self.vista.error(e)
 
     def pedir_codigo(self):
-        # devuelve el código válido, o 0 si el usuario cancela
+
         while True:
             try:
                 codigo = self.vista.pedir_entero(
@@ -89,7 +88,7 @@ class ControladorEventos:
                 self.vista.error(e)
 
     def pedir_numero_inscripcion(self):
-        # devuelve el número válido, o 0 si el usuario cancela
+
         while True:
             try:
                 numero = self.vista.pedir_entero(
@@ -102,7 +101,6 @@ class ControladorEventos:
             except ValueError as e:
                 self.vista.error(e)
 
-    # ---------- opciones del menú ----------
     def filas(self, eventos):
         resultado = []
         for e in eventos:
