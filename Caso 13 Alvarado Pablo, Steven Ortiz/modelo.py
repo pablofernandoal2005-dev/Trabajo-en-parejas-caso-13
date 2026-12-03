@@ -5,7 +5,7 @@ from datetime import datetime
 
 
 class Evento:
-    def _init_(self, codigo, nombre, precio, aforo):
+    def __init__(self, codigo, nombre, precio, aforo):
         self.codigo = codigo
         self.nombre = nombre
         self.precio = precio
@@ -16,7 +16,7 @@ class Evento:
 
 
 class Inscripcion:
-    def _init_(
+    def __init__(
         self, numero, codigo_evento, cantidad, es_estudiante, total, fecha, estado
     ):
         self.numero = numero
@@ -39,7 +39,7 @@ class Inscripcion:
 
 
 class Eventos:
-    def _init_(self):
+    def __init__(self):
         self.eventos = []
         self.inscripciones = []
         self.cargar()
