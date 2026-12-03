@@ -1,0 +1,70 @@
+import csv
+from pathlib import Path
+
+ESTADOS_CIVILES = ["Soltero/a", "Casado/a", "Divorciado/a", "Viudo/a", "Unión de hecho"]
+
+
+class Estudiante:
+    def __init__(
+        self,
+        nombre,
+        apellido,
+        cedula,
+        celular="",
+        direccion="",
+        estado_civil="",
+        genero="",
+        acepta_terminos=True,
+    ):
+        self.nombre = nombre.strip()
+        self.apellido = apellido.strip()
+        self.cedula = cedula.strip()
+        self.celular = celular.strip()
+        self.direccion = direccion.strip()
+        self.estado_civil = estado_civil.strip()
+        self.genero = genero.strip()
+        self.acepta_terminos = acepta_terminos
+
+    def nombre_completo(self):
+        return f"{self.nombre} {self.apellido}"
+
+    def como_lista(self):
+        return [
+            self.nombre,
+            self.apellido,
+            self.cedula,
+            self.celular,
+            self.direccion,
+            self.estado_civil,
+            self.genero,
+        ]
+
+    def validar(self):
+        errores = []
+        if self.nombre == "":
+            errores.append(("nombre", "Ingrese los nombres"))
+        if self.apellido == "":
+            errores.append(("apellido", "Ingrese los apellidos"))
+        if self.cedula == "":
+            errores.append(("cedula", "Ingrese la cédula"))
+        elif len(self.cedula) != 10 or not self.cedula.isdigit():
+            errores.append(("cedula", "La cédula debe tener 10 dígitos"))
+        if self.celular == "":
+            errores.append(("celular", "Ingrese el celular"))
+        elif (
+            len(self.celular) != 10
+            or not self.celular.isdigit()
+            or not self.celular.startswith("09")
+        ):
+            errores.append(
+                ("celular", "El celular debe tener 10 dígitos y empezar con 09")
+            )
+        if self.direccion == "":
+            errores.append(("direccion", "Ingrese la dirección"))
+        if self.estado_civil not in ESTADOS_CIVILES:
+            errores.append(("estado_civil", "Seleccione el estado civil"))
+        if self.genero == "":
+            errores.append(("genero", "Seleccione el género"))
+        if not self.acepta_terminos:
+            errores.append(("terminos", "Debe aceptar los términos y condiciones"))
+        return errores
