@@ -100,3 +100,44 @@ class VentanaRegistro(QMainWindow):
             for col, valor in enumerate(e.como_lista()):
                 self.tabla.setItem(fila, col, QTableWidgetItem(valor))
         self.btn_eliminar.setEnabled(False)
+
+def marcar_errores(self, campos):
+        for nombre, caja in self.cajas.items():
+            caja.setProperty("error", nombre in campos)
+            caja.style().unpolish(caja)
+            caja.style().polish(caja)
+
+def limpiar(self):
+        self.txt_nombre.clear()
+        self.txt_apellido.clear()
+        self.txt_cedula.clear()
+        self.txt_celular.clear()
+        self.txt_direccion.clear()
+        self.cmb_estado_civil.setCurrentIndex(0)
+        self.rb_masculino.setAutoExclusive(False)
+        self.rb_femenino.setAutoExclusive(False)
+        self.rb_masculino.setChecked(False)
+        self.rb_femenino.setChecked(False)
+        self.rb_masculino.setAutoExclusive(True)
+        self.rb_femenino.setAutoExclusive(True)
+        self.chk_terminos.setChecked(False)
+        self.marcar_errores([])
+
+def fila_seleccionada(self):
+        return self.tabla.currentRow()
+
+def mostrar_estado(self, texto, error=False):
+        self.statusbar.showMessage(texto)
+
+def mostrar_aviso(self, titulo, texto):
+        QMessageBox.warning(self, titulo, texto)
+
+def confirmar(self, texto):
+        r = QMessageBox.question(
+            self,
+            "Confirmar",
+            texto,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        return r == QMessageBox.StandardButton.Yes

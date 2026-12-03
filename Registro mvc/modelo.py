@@ -68,3 +68,43 @@ class Estudiante:
         if not self.acepta_terminos:
             errores.append(("terminos", "Debe aceptar los términos y condiciones"))
         return errores
+class RegistroEstudiantes:
+    def __init__(self, archivo):
+        self.archivo = Path(archivo)
+        self.estudiantes = []
+        self.cargar()
+
+    def existe(self, cedula):
+        for e in self.estudiantes:
+            if e.cedula == cedula:
+                return True
+        return False
+
+    def agregar(self, estudiante):
+        if self.existe(estudiante.cedula):
+            raise ValueError(f"Ya existe un registro con la cédula {estudiante.cedula}")
+        self.estudiantes.append(estudiante)
+        self.guardar_archivo()
+
+    def eliminar(self, indice):
+        eliminado = self.estudiantes.pop(indice)
+        self.guardar_archivo()
+        return eliminado
+
+    def guardar_archivo(self):
+        with open(self.archivo, "w", newline="", encoding="utf-8") as f:
+            escritor = csv.writer(f)
+            for e in self.estudiantes:
+                escritor.writerow(e.como_lista())
+
+    def cargar(self):
+        if not self.archivo.exists():
+            return
+        with open(self.archivo, "r", newline="", encoding="utf-8") as f:
+            for fila in csv.reader(f):
+                if len(fila) >= 7:
+                    self.estudiantes.append(
+                        Estudiante(
+                            fila[0], fila[1], fila[2], fila[3], fila[4], fila[5], fila[6]
+                        )
+)
