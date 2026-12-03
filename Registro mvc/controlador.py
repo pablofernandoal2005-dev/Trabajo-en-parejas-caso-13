@@ -12,7 +12,8 @@ class ControladorRegistro:
 
         self.vista.mostrar_estudiantes(self.registro.estudiantes)
         self.vista.mostrar_estado(f"Total: {len(self.registro.estudiantes)} registros")
-def guardar(self):
+
+    def guardar(self):
         estudiante = Estudiante(**self.vista.datos_formulario())
         errores = estudiante.validar()
         self.vista.marcar_errores([c for c, _ in errores])
@@ -30,7 +31,7 @@ def guardar(self):
             f"Guardado: {estudiante.nombre_completo()} · Total: {len(self.registro.estudiantes)} registros"
         )
 
-def eliminar(self):
+    def eliminar(self):
         indice = self.vista.fila_seleccionada()
         if indice < 0:
             return

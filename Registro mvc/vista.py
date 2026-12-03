@@ -101,13 +101,13 @@ class VentanaRegistro(QMainWindow):
                 self.tabla.setItem(fila, col, QTableWidgetItem(valor))
         self.btn_eliminar.setEnabled(False)
 
-def marcar_errores(self, campos):
+    def marcar_errores(self, campos):
         for nombre, caja in self.cajas.items():
             caja.setProperty("error", nombre in campos)
             caja.style().unpolish(caja)
             caja.style().polish(caja)
 
-def limpiar(self):
+    def limpiar(self):
         self.txt_nombre.clear()
         self.txt_apellido.clear()
         self.txt_cedula.clear()
@@ -123,16 +123,16 @@ def limpiar(self):
         self.chk_terminos.setChecked(False)
         self.marcar_errores([])
 
-def fila_seleccionada(self):
+    def fila_seleccionada(self):
         return self.tabla.currentRow()
 
-def mostrar_estado(self, texto, error=False):
+    def mostrar_estado(self, texto, error=False):
         self.statusbar.showMessage(texto)
 
-def mostrar_aviso(self, titulo, texto):
+    def mostrar_aviso(self, titulo, texto):
         QMessageBox.warning(self, titulo, texto)
 
-def confirmar(self, texto):
+    def confirmar(self, texto):
         r = QMessageBox.question(
             self,
             "Confirmar",
