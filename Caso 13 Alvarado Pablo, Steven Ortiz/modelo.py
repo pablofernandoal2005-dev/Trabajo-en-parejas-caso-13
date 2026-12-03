@@ -85,3 +85,99 @@ class Eventos:
             if texto.lower() in e.nombre.lower():
                 resultado.append(e)
         return resultado
+
+    def cupos_libres(self, codigo):
+        evento = self.buscar_por_codigo(codigo)
+        usados = 0
+        for i in self.inscripciones:
+            if i.codigo_evento == codigo and i.estado == "activa":
+                usados += i.cantidad
+        return evento.aforo - usados
+
+    def inscribir(self, codigo, cantidad, es_estudiante):
+        evento = self.buscar_por_codigo(codigo)
+        self.validar_cantidad(codigo, cantidad)
+        total = evento.precio * cantidad
+        if es_estudiante:
+            total = total * 0.5
+        numero = len(self.inscripciones) + 1
+        fecha = datetime.now().strftime("%Y-%m-%d")
+        self.inscripciones.append(
+            Inscripcion(numero, codigo, cantidad, es_estudiante, total, fecha, "activa")
+        )
+        return numero, total, self.cupos_libres(codigo)
+
+    def buscar_inscripcion(self, numero):
+        for i in self.inscripciones:
+            if i.numero == numero:
+                return i
+        raise ValueError("No existe esa inscripción.")
+
+    def anular(self, numero):
+        for i in self.inscripciones:
+            if i.numero == numero:
+                if i.estado == "anulada":
+                    raise ValueError("La inscripción ya está anulada.")
+                i.estado = "anulada"
+                return i
+        raise ValueError("No existe esa inscripción.")
+
+    def reporte(self):
+        activas = 0
+        anuladas = 0
+        recaudado = 0
+        for i in self.inscripciones:
+            if i.estado == "activa":
+                activas += 1
+                recaudado += i.total
+            else:
+                anuladas += 1
+        libres = 0
+        llenos = []
+        for e in self.eventos:
+            c = self.cupos_libres(e.codigo)
+            libres += c
+            if c == 0:
+                llenos.append(e.nombre)
+        return {
+            "eventos": len(self.eventos),
+            "cupos_libres": libres,
+            "activas": activas,
+            "anuladas": anuladas,
+            "recaudado": recaudado,
+            "llenos": llenos,
+        }
+
+    def guardar(self):
+        with open("eventos.txt", "w", encoding="utf-8") as f:
+            for e in self.eventos:
+                f.write(e.a_linea() + "\n")
+        with open("inscripciones.txt", "w", encoding="utf-8") as f:
+            for i in self.inscripciones:
+                f.write(i.a_linea() + "\n")
+
+    def cargar(self):
+        try:
+            with open("eventos.txt", "r", encoding="utf-8") as f:
+                for linea in f:
+                    if linea.strip() != "":
+                        c, n, p, a = linea.strip().split(",")
+                        self.eventos.append(Evento(int(c), n, float(p), int(a)))
+        except FileNotFoundError:
+            self.eventos = [
+                Evento(1, "Taller de Python", 10.00, 30),
+                Evento(2, "Congreso de Big Data", 25.00, 100),
+                Evento(3, "Hackathon", 5.00, 40),
+            ]
+        try:
+            with open("inscripciones.txt", "r", encoding="utf-8") as f:
+                for linea in f:
+                    if linea.strip() != "":
+                        n, c, q, est, t, fe, es = linea.strip().split(",")
+                        self.inscripciones.append(
+                            Inscripcion(
+                                int(n), int(c), int(q), est == "si", float(t), fe, es
+                            )
+                        )
+        except FileNotFoundError:
+            pass
