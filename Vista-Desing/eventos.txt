@@ -1,3 +1,0 @@
-1,Taller de Python,10.0,30
-2,Congreso de Big Data,25.0,100
-3,Hackathon,5.0,40
