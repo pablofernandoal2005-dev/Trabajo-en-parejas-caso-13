@@ -9,8 +9,12 @@ class VentanaEventos(QMainWindow):
     def __init__(self):
         super().__init__()
         loadUi(str(CARPETA / "ventana_eventos.ui"), self)
-        self.tabla.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        self.tabla_inscripciones.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.tabla.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+        self.tabla_inscripciones.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
 
     def datos_evento(self):
         return (
@@ -66,9 +70,19 @@ class VentanaEventos(QMainWindow):
                 est = "Sí"
             else:
                 est = "No"
-            valores = [i.numero, i.codigo_evento, i.cantidad, est, f"${i.total:.2f}", i.fecha, i.estado]
+            valores = [
+                i.numero,
+                i.codigo_evento,
+                i.cantidad,
+                est,
+                f"${i.total:.2f}",
+                i.fecha,
+                i.estado,
+            ]
             for col, valor in enumerate(valores):
-                self.tabla_inscripciones.setItem(fila, col, QTableWidgetItem(str(valor)))
+                self.tabla_inscripciones.setItem(
+                    fila, col, QTableWidgetItem(str(valor))
+                )
         self.btn_anular.setEnabled(False)
 
     def mostrar_reporte(self, r):
