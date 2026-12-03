@@ -1,3 +1,5 @@
+#STEVEN ORTIZ - PABLO ALVARADO
+
 from pathlib import Path
 from PyQt6.QtWidgets import QHeaderView, QMainWindow, QMessageBox, QTableWidgetItem
 from PyQt6.uic import loadUi
